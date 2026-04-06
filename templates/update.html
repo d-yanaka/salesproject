@@ -1,0 +1,15 @@
+{% extends "base.html" %}<!--base.htmlに記載されている内容をベースとして広げて使っていく!-->
+{% block title %}営業データ編集　| 営業進捗状況管理アプリ{% endblock %}
+{% block h1 %}編集{% endblock %}
+{% block content %}
+    <div class ='p-4'>
+        <form method="post" class="p-4 m-4 border border-primary rounded">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="btn btn-primary">修正する</button>
+        </form>
+
+    </div>
+    <a href="{% url 'list' %}">一覧に戻る</a>
+
+{% endblock %}
